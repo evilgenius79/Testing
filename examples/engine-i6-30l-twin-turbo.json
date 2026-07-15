@@ -1,0 +1,187 @@
+{
+  "$schema": "enginesim/build/v1",
+  "name": "3.0L Inline-6 Twin-Scroll Turbo (E85)",
+  "description": "Pent-roof DOHC I6 street-strip build. Demonstrates: I6 layout record, forged rotating assembly, dual VVT, divided manifold + twin-scroll single turbo, E85 flex fuel, air-to-water intercooling.",
+  "targets": { "peakPowerKw": 560, "peakBoostKpa": 180, "redlineRpm": 7600 },
+
+  "block": {
+    "partId": "blk-i6-cgi-30",
+    "layout": "I6",
+    "boreMm": 84.0,
+    "boreSpacingMm": 98.0,
+    "deckHeightMm": 232.0,
+    "bankAngleDeg": 0,
+    "mainJournalDiaMm": 60.0,
+    "material": "mat.cgi-gjv450",
+    "linerType": "parent-bore-plasma",
+    "waterJacketVolL": 5.2,
+    "firingOrder": [1, 5, 3, 6, 2, 4],
+    "crankpinPhasesDeg": [0, 120, 240, 240, 120, 0]
+  },
+
+  "crankshaft": {
+    "partId": "crk-i6-forged-4340-90",
+    "strokeMm": 90.0,
+    "plane": "i6-mirror",
+    "material": "mat.forged-4340",
+    "massKg": 21.4,
+    "polarInertiaKgM2": 0.048,
+    "counterweights": { "count": 12, "config": "full" },
+    "damper": { "partId": "dmp-visc-180", "type": "viscous", "tunedHz": null }
+  },
+
+  "rods": {
+    "partId": "rod-h-4340-1445",
+    "centerLengthMm": 144.5,
+    "beamType": "H",
+    "massTotalG": 585,
+    "massReciprocatingFraction": 0.31,
+    "material": "mat.forged-4340",
+    "boltSpec": { "grade": "ARP2000", "stretchLimitMm": 0.15 },
+    "note": "rodRatio n = 144.5/45.0 = 3.21 (long-rod, low side thrust)"
+  },
+
+  "pistons": {
+    "partId": "pst-2618-forged-84",
+    "material": "mat.2618-t61",
+    "massG": 340,
+    "pinMassG": 92,
+    "compressionHeightMm": 30.0,
+    "domeVolumeCc": -9.5,
+    "crownThicknessMm": 7.2,
+    "ringPack": { "topMm": 1.2, "secondMm": 1.2, "oilMm": 2.0, "tension": "standard" },
+    "coldClearanceMm": 0.11,
+    "skirtCoating": "moly",
+    "pinOffsetMm": 0.5
+  },
+
+  "headGasket": { "partId": "gsk-mls-4layer", "compressedThicknessMm": 1.0, "boreMm": 85.0, "clampSpec": "arp-625-studs" },
+  "staticCompressionRatio": 9.8,
+
+  "cylinderHead": {
+    "partId": "hd-i6-pentroof-4v",
+    "chamberType": "pent-roof",
+    "chamberVolCc": 46.0,
+    "valveIncludedAngleDeg": 24,
+    "intakeValveDiaMm": 33.0,
+    "exhaustValveDiaMm": 28.0,
+    "material": "mat.a356-head",
+    "intakeFlowTable28inH2O": {
+      "liftIn": [0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5],
+      "cfm":   [28,   61,  95,  126, 152,  172, 186,  195, 200,  203]
+    },
+    "exhaustFlowTable28inH2O": {
+      "liftIn": [0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4],
+      "cfm":   [24,   49,  74,  95,  111,  122, 129,  133]
+    },
+    "portGeometry": { "intakeLengthMm": 95, "intakeMinCsaMm2": 2050, "surfaceFinish": "cnc" }
+  },
+
+  "camshafts": {
+    "intake": {
+      "partId": "cam-int-hyd-roller-272",
+      "authoringMode": "spec-sheet",
+      "grossLiftMm": 10.8, "durationAt050In": 224, "advertisedDuration": 272,
+      "installedCenterlineDeg": 108, "followerType": "bucket"
+    },
+    "exhaust": {
+      "partId": "cam-exh-hyd-roller-276",
+      "authoringMode": "spec-sheet",
+      "grossLiftMm": 10.2, "durationAt050In": 228, "advertisedDuration": 276,
+      "installedCenterlineDeg": 112, "followerType": "bucket"
+    },
+    "lsaDeg": 110,
+    "vvt": {
+      "intakePhaser": { "authorityDegCam": 25, "type": "hydraulic", "parkPosition": "full-retard" },
+      "exhaustPhaser": { "authorityDegCam": 22, "type": "hydraulic", "parkPosition": "full-advance" }
+    }
+  },
+
+  "valvetrain": {
+    "springs": { "partId": "spr-beehive-cs", "seatLoadN": 320, "rateNmm": 42, "coilBindMm": 28.5, "naturalFreqHz": 590 },
+    "retainers": { "partId": "ret-ti-10deg", "material": "ti-6al-4v", "massG": 16 },
+    "valves": { "intakeMaterial": "steel-21-4n", "exhaustMaterial": "sodium-filled", "intakeMassG": 78, "exhaustMassG": 66 },
+    "drive": { "type": "chain", "stiffness": "oem+", "wearState": 0.0 }
+  },
+
+  "induction": {
+    "type": "single-turbo-twin-scroll",
+    "airFilter": { "partId": "flt-cone-high-flow", "lossCoeff": 0.4 },
+    "compressor": {
+      "partId": "trb-comp-g35-62",
+      "mapRef": "maps/g-series-62mm.map",
+      "wheelDiaMm": 62, "trim": 84, "maxShaftRpm": 150000
+    },
+    "turbine": {
+      "partId": "trb-turb-g35-84ar",
+      "mapRef": "maps/g-series-turbine-68.map",
+      "aR": 0.85, "housing": "divided-twin-scroll", "wheelDiaMm": 68,
+      "scrollPairing": { "scrollA": [1, 2, 3], "scrollB": [4, 5, 6] }
+    },
+    "shaft": { "inertiaKgM2": 3.1e-4, "bearingType": "ball" },
+    "wastegate": { "partId": "wg-ext-45mm", "type": "external", "crackingPressureKpa": 90, "diaphragmAreaCm2": 28 },
+    "bov": { "partId": "bov-recirc-38", "crackingDeltaKpa": 15, "mode": "recirculated" },
+    "intercooler": {
+      "partId": "ic-a2w-3.5l", "type": "air-to-water", "coreVolL": 3.5,
+      "effectivenessRef": 0.82, "pressureDropRefKpa": 6,
+      "coolantLoop": { "reservoirL": 12, "pumpLpm": 30, "heatExchanger": "front-mount-2row" }
+    },
+    "manifold": { "plenumVolL": 4.2, "runnerLengthMm": 210, "runnerCsaMm2": 2200, "taperDeg": 2.5 },
+    "throttle": { "diaMm": 74, "type": "dbw" }
+  },
+
+  "exhaust": {
+    "manifold": {
+      "partId": "exm-i6-divided-tubular",
+      "type": "divided-log-tubular", "primaryLengthMm": 260, "primaryDiaMm": 42,
+      "pairing": [[1, 2, 3], [4, 5, 6]],
+      "wallTreatment": "ceramic-coated", "wallThicknessMm": 1.6, "material": "stainless-321"
+    },
+    "downpipe": { "diaMm": 89, "lengthMm": 900, "wallTreatment": "wrapped" },
+    "system": { "diaMm": 89, "muffler": "straight-through", "backPressureClass": "low" }
+  },
+
+  "fuelSystem": {
+    "fuelId": "fuel.e85-summer",
+    "flexFuelSensor": true,
+    "pumps": [{ "partId": "pmp-brushless-470", "flowLph": 470, "refPressureKpa": 400 }],
+    "regulator": { "type": "manifold-referenced-1to1", "basePressureKpa": 400 },
+    "injectors": {
+      "partId": "inj-1300cc", "staticFlowCcMin": 1300, "refDeltaPKpa": 300,
+      "deadTimeMsAt14V": 0.75, "minPulseMs": 0.9, "location": "port"
+    },
+    "railVolCc": 120
+  },
+
+  "ignition": {
+    "type": "coil-on-plug",
+    "coils": { "partId": "coil-r35-style", "energyMj": 105, "maxDwellMs": 3.2 },
+    "plugs": { "heatRange": "cold+2", "gapMm": 0.65 },
+    "triggerWheel": "60-2", "camSync": true
+  },
+
+  "ecu": {
+    "partId": "ecu-standalone-pro",
+    "baseCalibration": "cal/i6-tt-e85-basecal.json",
+    "tables": {
+      "veTable": "16x16 rpm x map",
+      "targetLambda": { "idle": 1.0, "cruise": 1.0, "wotNa": 0.88, "wotBoost": 0.80 },
+      "sparkBase": "16x16", "iatRetard": "enabled", "knockControl": { "retardStepDeg": 2.0, "recoveryDegPerS": 0.5 },
+      "boostControl": { "targetKpaByRpm": "curve", "pid": { "p": 0.8, "i": 0.15, "d": 0.05 } },
+      "vvtMaps": "per-cam 12x12",
+      "protection": { "revLimit": 7600, "overboostCutKpa": 210, "leanCutLambda": 1.05, "leanCutDelayMs": 250 }
+    }
+  },
+
+  "fluids": {
+    "oil": { "grade": "5W-40-ester", "sumpL": 6.5, "cooler": "19-row" },
+    "coolant": { "mix": "50-50-egw", "capKpa": 130 }
+  },
+
+  "dynoDefaults": {
+    "cell": { "baroKpa": 99.5, "ambientC": 22, "humidityPct": 35 },
+    "brake": "eddy-current",
+    "warmupGate": { "oilC": 80, "coolantC": 85 },
+    "pull": { "startRpm": 2200, "endRpm": 7600, "rampRpmPerS": 300 }
+  }
+}

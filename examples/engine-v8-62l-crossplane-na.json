@@ -1,0 +1,171 @@
+{
+  "$schema": "enginesim/build/v1",
+  "name": "6.2L Cross-Plane V8, NA Pump-Gas Street Build",
+  "description": "Wedge-head pushrod V8. Demonstrates: cross-plane crank record, hydraulic-roller pushrod valvetrain with compliance chain, dual-plane vs single-plane manifold options, long-tube 4-into-1 headers with X-pipe, distributor-less wasted-spark ignition, pump-gas knock-limited tuning.",
+  "targets": { "peakPowerKw": 410, "redlineRpm": 6800 },
+
+  "block": {
+    "partId": "blk-v8-alu-62",
+    "layout": "V8",
+    "boreMm": 103.25,
+    "boreSpacingMm": 111.76,
+    "deckHeightMm": 234.57,
+    "bankAngleDeg": 90,
+    "bankStaggerMm": 24.0,
+    "mainJournalDiaMm": 64.6,
+    "material": "mat.a356-t6",
+    "linerType": "cast-in-iron",
+    "waterJacketVolL": 7.1,
+    "firingOrder": [1, 8, 7, 2, 6, 5, 4, 3],
+    "crankpinPhasesDeg": [0, 90, 270, 180],
+    "crankPlane": "cross"
+  },
+
+  "crankshaft": {
+    "partId": "crk-v8-forged-4340-92",
+    "strokeMm": 92.0,
+    "plane": "cross",
+    "material": "mat.forged-4340",
+    "massKg": 24.9,
+    "polarInertiaKgM2": 0.061,
+    "counterweights": { "count": 8, "config": "full", "overbalancePct": 50 },
+    "damper": { "partId": "dmp-elastomer-71", "type": "elastomer", "tunedHz": 310 }
+  },
+
+  "rods": {
+    "partId": "rod-i-4340-1557",
+    "centerLengthMm": 155.7,
+    "beamType": "I",
+    "massTotalG": 640,
+    "massReciprocatingFraction": 0.32,
+    "material": "mat.forged-4340",
+    "boltSpec": { "grade": "ARP8740", "stretchLimitMm": 0.14 },
+    "note": "rodRatio n = 155.7/46.0 = 3.38"
+  },
+
+  "pistons": {
+    "partId": "pst-4032-forged-10325",
+    "material": "mat.4032-t6",
+    "massG": 434,
+    "pinMassG": 110,
+    "compressionHeightMm": 32.6,
+    "domeVolumeCc": -4.0,
+    "crownThicknessMm": 6.8,
+    "ringPack": { "topMm": 1.5, "secondMm": 1.5, "oilMm": 3.0, "tension": "low" },
+    "coldClearanceMm": 0.06,
+    "skirtCoating": "graphite",
+    "valveReliefsCc": 2.5
+  },
+
+  "headGasket": { "partId": "gsk-mls-3layer", "compressedThicknessMm": 1.02, "boreMm": 104.8, "clampSpec": "head-bolts-tty" },
+  "staticCompressionRatio": 11.5,
+
+  "cylinderHead": {
+    "partId": "hd-v8-wedge-2v-cnc",
+    "chamberType": "wedge",
+    "chamberVolCc": 65.0,
+    "valveCantDeg": 15,
+    "intakeValveDiaMm": 55.0,
+    "exhaustValveDiaMm": 40.4,
+    "material": "mat.a319-head",
+    "intakeFlowTable28inH2O": {
+      "liftIn": [0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6],
+      "cfm":   [34,   70,  108, 143, 176,  205, 230,  251, 268,  281, 289,  293]
+    },
+    "exhaustFlowTable28inH2O": {
+      "liftIn": [0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5],
+      "cfm":   [29,   58,  87,  112, 133,  150, 163,  172, 178,  182]
+    },
+    "portGeometry": { "intakeLengthMm": 118, "intakeMinCsaMm2": 3350, "surfaceFinish": "cnc" }
+  },
+
+  "camshaft": {
+    "partId": "cam-v8-hyd-roller-231-239",
+    "authoringMode": "spec-sheet",
+    "intake": { "grossLiftIn": 0.617, "durationAt050": 231, "advertisedDuration": 279 },
+    "exhaust": { "grossLiftIn": 0.624, "durationAt050": 239, "advertisedDuration": 287 },
+    "lsaDeg": 112.5,
+    "installedIntakeCenterlineDeg": 110.5,
+    "followerType": "hydraulic-roller",
+    "vvt": { "singlePhaser": { "authorityDegCam": 26, "type": "hydraulic", "note": "cam-in-block: single phaser shifts both events together" } }
+  },
+
+  "valvetrain": {
+    "lifters": { "partId": "lft-hyd-roller-oem+", "massG": 135, "plungerModel": "standard" },
+    "pushrods": { "partId": "pr-chromoly-95x2413", "diaMm": 9.5, "wallMm": 2.0, "lengthMm": 187, "stiffnessNPerMm": 21000 },
+    "rockers": { "partId": "rkr-inv-17", "ratio": 1.7, "type": "investment-cast-roller-tip", "massG": 148, "stiffnessNPerMm": 15000 },
+    "springs": { "partId": "spr-beehive-pac1218", "seatLoadN": 400, "rateNmm": 63, "coilBindMm": 30.7, "naturalFreqHz": 560 },
+    "retainers": { "partId": "ret-steel-beehive", "material": "chromoly", "massG": 19 },
+    "valves": { "intakeMaterial": "steel-hollow", "exhaustMaterial": "steel-21-4n", "intakeMassG": 108, "exhaustMassG": 96 },
+    "drive": { "type": "chain-single-row", "wearState": 0.0 }
+  },
+
+  "induction": {
+    "type": "naturally-aspirated",
+    "airFilter": { "partId": "flt-panel-oem+", "lossCoeff": 0.6 },
+    "manifold": {
+      "partId": "man-v8-composite-sp",
+      "style": "single-plane-composite",
+      "plenumVolL": 8.5,
+      "runnerLengthMm": 260,
+      "runnerCsaMm2": 3400,
+      "taperDeg": 3.0,
+      "alternateOption": { "partId": "man-v8-dual-plane", "note": "swap to compare mid-range vs top-end on the dyno" }
+    },
+    "throttle": { "diaMm": 87, "type": "dbw" }
+  },
+
+  "exhaust": {
+    "headers": {
+      "partId": "hdr-v8-longtube-4to1",
+      "type": "long-tube-4-into-1",
+      "primaryLengthMm": 812, "primaryDiaMm": 44.5,
+      "collector": { "style": "merge", "outletDiaMm": 76, "mergeAngleDeg": 12 },
+      "wallTreatment": "ceramic-coated", "material": "stainless-304", "wallThicknessMm": 1.5
+    },
+    "crossover": { "type": "x-pipe", "positionMmFromCollector": 450 },
+    "system": { "diaMm": 76, "muffler": "straight-through", "backPressureClass": "low" }
+  },
+
+  "fuelSystem": {
+    "fuelId": "fuel.pump-93-e10",
+    "pumps": [{ "partId": "pmp-intank-340", "flowLph": 340, "refPressureKpa": 400 }],
+    "regulator": { "type": "static-returnless", "basePressureKpa": 400 },
+    "injectors": {
+      "partId": "inj-52lb", "staticFlowCcMin": 545, "refDeltaPKpa": 300,
+      "deadTimeMsAt14V": 0.62, "minPulseMs": 0.8, "location": "port"
+    }
+  },
+
+  "ignition": {
+    "type": "coil-near-plug",
+    "coils": { "partId": "coil-ls-style", "energyMj": 90, "maxDwellMs": 4.0 },
+    "plugs": { "heatRange": "stock", "gapMm": 1.0 },
+    "triggerWheel": "58x", "camSync": true
+  },
+
+  "ecu": {
+    "partId": "ecu-standalone-pro",
+    "baseCalibration": "cal/v8-na-93-basecal.json",
+    "tables": {
+      "veTable": "16x16 rpm x map",
+      "targetLambda": { "idle": 1.0, "cruise": 1.05, "wot": 0.86 },
+      "sparkBase": "16x16",
+      "knockControl": { "retardStepDeg": 2.0, "recoveryDegPerS": 0.4, "note": "11.5:1 on 93 is knock-limited above 30C IAT — expect active retard, or feed it E85" },
+      "vvtMap": "single-axis by rpm/load",
+      "protection": { "revLimit": 6800, "leanCutLambda": 1.08, "leanCutDelayMs": 300 }
+    }
+  },
+
+  "fluids": {
+    "oil": { "grade": "5W-30-synthetic", "sumpL": 7.5, "cooler": "none" },
+    "coolant": { "mix": "50-50-egw", "capKpa": 125 }
+  },
+
+  "dynoDefaults": {
+    "cell": { "baroKpa": 100.8, "ambientC": 25, "humidityPct": 40 },
+    "brake": "water-brake",
+    "warmupGate": { "oilC": 80, "coolantC": 88 },
+    "pull": { "startRpm": 2500, "endRpm": 6800, "rampRpmPerS": 300 }
+  }
+}
